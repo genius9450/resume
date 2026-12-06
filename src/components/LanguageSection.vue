@@ -1,51 +1,31 @@
 <template>
-  <div>    
-    <el-row>
-      <section-title
-        :title="$t('language')"
-        :icon="Collection"
-      />
-    </el-row>
-    <el-row
-      v-for="language in languages"
-      :key="language.lang"
-      style="margin-left: 5%;"
-      :gutter="10"
-    >
-      <el-col :span="9">
-        <span style="font-size: x-large;font-weight: bold;">{{ language.lang }}</span><br>
-      </el-col>
-      <el-col :span="15">
-        <el-rate
-          v-model="language.rank"
-          disabled
-          text-color="#ff9900"
-        />
-      </el-col>
-    </el-row>    
-  </div>
+  <section aria-labelledby="languages">
+    <ResumeSectionHeading
+      id="languages"
+      :overline="t('headings.languages.overline')"
+      :title="t('headings.languages.title')"
+    />
+    <dl class="language-list">
+      <template
+        v-for="language in languages"
+        :key="rt(language.name)"
+      >
+        <dt>{{ rt(language.name) }}</dt><dd>{{ rt(language.level) }}</dd>
+      </template>
+    </dl>
+  </section>
 </template>
 
 <script setup>
-import { computed } from 'vue'
-import sectionTitle from './SectionTitle.vue'
-import { Collection } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
+import ResumeSectionHeading from './ResumeSectionHeading.vue'
 
-const { t } = useI18n()
+import { computed } from 'vue'
 
-const languages = computed(() => [
-  { 
-    lang: t('chinese'),
-    rank: 5
-  },
-  {
-    lang: t('taiwanese'),
-    rank: 4
-  },
-  {
-    lang: t('english'),
-    rank: 3
-  }
-])
+const { t, tm, rt } = useI18n()
+const languages = computed(() => tm('languages'))
 </script>
+
+<style scoped>
+.language-list{display:grid;grid-template-columns:1fr auto;gap:7px 16px;margin:0}.language-list dt{font-weight:700}.language-list dd{margin:0;color:var(--muted);text-align:right}
+</style>

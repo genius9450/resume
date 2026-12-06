@@ -3,7 +3,11 @@
     class="case-section"
     aria-labelledby="actual-cases"
   >
-    <slot name="heading" />
+    <ResumeSectionHeading
+      id="actual-cases"
+      :overline="t('caseStudies.overline')"
+      :title="t('caseStudies.title')"
+    />
     <div class="case-grid">
       <article
         v-for="(study, id) in cases"
@@ -59,6 +63,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import ResumeSectionHeading from './ResumeSectionHeading.vue'
 
 const { locale, t, tm, rt } = useI18n()
 const cases = computed(() => tm('caseStudies.items'))
